@@ -1,12 +1,19 @@
 {
-  "title": "Replication package: Did the 2007 Chilean GES ambulatory dental emergency guarantee change urgency dental care? An interrupted time-series analysis (1990-2025)",
+  "title": "Who moved the emergency? A causal time-series analysis of primary dental care in a Chilean health service, 1990-2025 — replication package",
   "description": "Code (Python) and aggregate, de-identified data to reproduce the interrupted time-series analysis of the 2007 Chilean GES ambulatory dental emergency guarantee on urgency dental care in one public health service (SSVSA), 1990-2025. Includes the segmented log-rate ITS with AR(1) errors, negative-outcome control and temporal placebo, pre-specified sensitivity analyses, and the causal Takagi-Sugeno model, plus scripts to regenerate all manuscript figures. Aggregate series are derived from REM-A09 statistical records (DEIS, Ministry of Health, Chile) and INE population projections; no individual-level data.",
   "upload_type": "software",
   "license": "MIT",
   "access_right": "open",
   "keywords": ["interrupted time series", "causal inference", "oral health", "health policy", "dental emergencies", "Chile", "GES AUGE", "segmented regression", "Takagi-Sugeno"],
   "creators": [
-    {"name": "Jamett Rojas, Jaime", "orcid": "0009-0006-1610-843X", "affiliation": "Universidad de Valparaiso, Chile"}
+    {"name": "Jamett, Jaime", "orcid": "0009-0006-1610-843X", "affiliation": "Universidad de Valparaiso, Valparaiso, Chile"},
+    {"name": "Borgeat, Marjorie", "orcid": "0000-0002-5253-8502", "affiliation": "Universidad de Valparaiso, Valparaiso, Chile"},
+    {"name": "Cordero-Torres, Karina", "orcid": "0000-0003-0825-2520", "affiliation": "Universidad de Valparaiso, Valparaiso, Chile"},
+    {"name": "Melendez, Patricio", "orcid": "0000-0001-6967-8643", "affiliation": "Universidad de Valparaiso, Valparaiso, Chile"},
+    {"name": "Collao-Ferrada, Ximena", "orcid": "0000-0002-1782-2006", "affiliation": "Universidad de Valparaiso, Valparaiso, Chile"},
+    {"name": "Schiappacasse, Kareen", "affiliation": "Servicio de Salud Valparaiso-San Antonio, Valparaiso, Chile"},
+    {"name": "Aguilera, Ana Maria", "affiliation": "Corporacion Municipal de Valparaiso, Valparaiso, Chile"},
+    {"name": "Veloz, Alejandro", "orcid": "0000-0001-9394-6660", "affiliation": "Universidad de Valparaiso, Valparaiso, Chile"}
   ],
-  "notes": "Software and documentation: MIT. Aggregate data, tables and figures: CC-BY-4.0. CO-AUTHORS PENDING: add remaining authors here before creating the release."
+  "notes": "Software and documentation: MIT. Aggregate data, tables and figures: CC-BY-4.0."
 }
