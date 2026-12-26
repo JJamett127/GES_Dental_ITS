@@ -1,6 +1,6 @@
 # GES Dental ITS — replication package
 
-[![DOI](https://zenodo.org/badge/github/1513034127.svg)](https://doi.org/10.5281/zenodo.25668877)
+[![DOI](https://zenodo.org/badge/github/1513034127.svg)](https://doi.org/10.5281/zenodo.25668878)
 
 Replication code and aggregate data for an interrupted time-series (ITS) analysis
 (1990–2025) of the **2007 Chilean GES ambulatory dental emergency guarantee** and
