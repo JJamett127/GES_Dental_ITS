@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "Replication package: Did the 2007 Chilean GES ambulatory dental emergency guarantee change urgency dental care? An interrupted time-series analysis (1990-2025)"
+type: software
+authors:
+  - family-names: "Jamett Rojas"
+    given-names: "Jaime"
+    orcid: "https://orcid.org/0009-0006-1610-843X"
+    affiliation: "Universidad de Valparaiso, Chile"
+license: MIT
+repository-code: "https://github.com/JJamett127/GES_Dental_ITS"
+keywords:
+  - interrupted time series
+  - causal inference
+  - oral health
+  - health policy
+  - Chile

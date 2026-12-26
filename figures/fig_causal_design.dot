@@ -1,0 +1,47 @@
+digraph causal_design {
+  rankdir=LR;
+  graph [fontname="Helvetica", splines=spline, nodesep=0.40, ranksep=2.0, bgcolor="white", dpi=600, size="6.6,9.5"];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=13.5, margin="0.17,0.12", width=2.6];
+  edge  [fontname="Helvetica", fontsize=11, color="#444444", penwidth=1.3];
+
+  GES [label=<<B>GES emergency guarantee (2007)</B><BR/><FONT POINT-SIZE="10.5" COLOR="#6B6B6B"><I>Treatment</I></FONT>>, fillcolor="#CDE8CF", color="#2E7D32", penwidth=2.6];
+  AGE [label=<<B>Age group  (&lt;20 / &#8805;20)</B><BR/><FONT POINT-SIZE="10.5" COLOR="#6B6B6B"><I>Effect modifier</I></FONT>>, fillcolor="#EDEDED", color="#666666", penwidth=1.4];
+  SEC [label=<<B>Secular trend</B><BR/><FONT POINT-SIZE="10.5" COLOR="#6B6B6B"><I>Confounder</I></FONT>>, fillcolor="#FBE4C2", color="#C8891C", penwidth=2.2];
+  EXP [label=<<B>Primary-care expansion (2000&#8211;02)</B><BR/><FONT POINT-SIZE="10.5" COLOR="#6B6B6B"><I>Co-intervention</I></FONT>>, fillcolor="#ECECEC", color="#666666", penwidth=1.4];
+  MIN [label=<<B>Age-anchored GES guarantees</B><BR/><FONT POINT-SIZE="10.5" COLOR="#6B6B6B"><I>Co-intervention</I></FONT>>, fillcolor="#ECECEC", color="#666666", penwidth=1.4];
+  PAN [label=<<B>COVID-19 pandemic</B><BR/><FONT POINT-SIZE="10.5" COLOR="#6B6B6B"><I>Co-intervention (shock)</I></FONT>>, fillcolor="#ECECEC", color="#666666", penwidth=1.4];
+  REG [label=<<B>Registry changes</B><BR/><FONT POINT-SIZE="10.5" COLOR="#6B6B6B"><I>Information bias</I></FONT>>, fillcolor="#E8E0EF", color="#7A5BA6", penwidth=1.4];
+  { rank=same; GES; AGE; SEC; EXP; MIN; PAN; REG; }
+  GES -> AGE -> SEC -> EXP -> MIN -> PAN -> REG [style=invis];
+
+  subgraph cluster_out {
+    label=<<FONT POINT-SIZE="12">Urgency care use</FONT>>; labelloc="t"; style="rounded,dashed"; color="#888888";
+    Y1 [label=<<B>Y1 &#183; Urgency consultations</B><BR/><FONT POINT-SIZE="10.5" COLOR="#6B6B6B"><I>Outcome</I></FONT>>, fillcolor="#DDEBF7", color="#1F6FB2", penwidth=1.4];
+    Y2 [label=<<B>Y2 &#183; Urgency treatments</B><BR/><FONT POINT-SIZE="10.5" COLOR="#6B6B6B"><I>Outcome</I></FONT>>, fillcolor="#DDEBF7", color="#1F6FB2", penwidth=1.4];
+    Y1 -> Y2 [style=invis];
+  }
+
+  subgraph cluster_ctrl {
+    label=<<FONT POINT-SIZE="12">Identification checks</FONT>>; labelloc="b"; style="rounded,dashed"; color="#B04A4A";
+    NC [label=<<B>Fluoride + sealants</B><BR/><FONT POINT-SIZE="10.5" COLOR="#6B6B6B"><I>Negative-control outcome</I></FONT>>, fillcolor="#F6DCDC", color="#B04A4A", penwidth=1.4];
+    PLC [label=<<B>False 2004 cut</B><BR/><FONT POINT-SIZE="10.5" COLOR="#6B6B6B"><I>Temporal placebo</I></FONT>>, fillcolor="#F6DCDC", color="#B04A4A", penwidth=1.4];
+    NC -> PLC [style=invis];
+  }
+
+  GES -> Y1 [penwidth=2.8, color="#2E7D32"];
+  GES -> Y2 [penwidth=2.8, color="#2E7D32"];
+  AGE -> Y1 [color="#8A8A8A"];
+  AGE -> Y2 [color="#8A8A8A"];
+  SEC -> Y1 [style=dashed];
+  SEC -> Y2 [style=dashed];
+  EXP -> Y1 [style=dashed];
+  EXP -> Y2 [style=dashed];
+  MIN -> Y1 [style=dashed];
+  MIN -> Y2 [style=dashed];
+  PAN -> Y1 [style=dashed];
+  PAN -> Y2 [style=dashed];
+  REG -> Y1 [style=dotted];
+  REG -> Y2 [style=dotted];
+  SEC -> NC [style=dashed];
+  REG -> NC [style=dotted];
+}
