@@ -3,7 +3,7 @@ doi: "10.5281/zenodo.25668877"
 version: "1.0.2"
 date-released: "2026-12-31"
 message: "If you use this software or data, please cite it as below."
-title: "Who moved the emergency? A causal time-series analysis of primary dental care in a Chilean health service, 1990-2025 — replication package"
+title: "A causal time-series analysis of urgency dental care in a Chilean health service, 1990-2025 — replication package"
 type: software
 authors:
   - family-names: "Jamett"
