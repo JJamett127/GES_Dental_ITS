@@ -1,7 +1,11 @@
 # -*- coding: utf-8 -*-
 """
-fig_causal_design.py
+fig_causal_design.py   [SUPERSEDED since v1.0.1]
 ====================
+NOTE: The manuscript's Figure 1 (causal design DAG) is now drawn as native TikZ
+in figures/fig_dag.tex (\input into the LaTeX source). This Graphviz script is
+kept for provenance; it is no longer used to build the manuscript figure.
+
 Genera la Figura 1 (DAG del diseno causal, estudio ITS/GES) para BMC Public Health.
 Salida: fig_causal_design.png (600 dpi, 168 mm ancho) + fig_causal_design.svg (vectorial, Overleaf).
 

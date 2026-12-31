@@ -1,0 +1,75 @@
+% fig_dag.tex — Figure 1 (causal design DAG), native TikZ source.
+% Included by the manuscript with \input{fig_dag.tex}.
+% Requires, in the document preamble: \usepackage{tikz};
+%   \usetikzlibrary{arrows.meta,positioning,fit,backgrounds};
+%   \definecolor for tsgreen, tsblue, tsverm, rolegrey, boxgrey;
+%   and \newcommand{\dagrole}[1]{...} for the small role labels.
+% Supersedes the Graphviz-built fig_causal_design.* used in v1.0.0.
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  >={Stealth[length=2.2mm]},
+  font=\small,
+  node distance=0mm,
+  box/.style={rounded corners=2pt,draw,line width=0.5pt,align=center,
+              inner sep=3.3pt,text width=38mm,minimum height=9mm},
+  treat/.style={box,draw=tsgreen,line width=1.1pt,fill=tsgreen!8},
+  outc/.style={box,draw=tsblue,line width=0.9pt,fill=tsblue!7},
+  conf/.style={box,draw=boxgrey,fill=black!3},
+  chk/.style={box,draw=tsverm,line width=0.9pt,fill=tsverm!7},
+  eff/.style={->,line width=1.3pt,draw=tsgreen},
+  mod/.style={->,line width=0.5pt,draw=boxgrey},
+  conf2/.style={->,dashed,line width=0.5pt,draw=boxgrey},
+  info/.style={->,dotted,line width=0.7pt,draw=rolegrey},
+]
+
+% ---- left column: sources ----
+\node[conf]  (SEC) at (0,5.6)  {\textbf{Secular trend}\\[1pt]\dagrole{Confounder}};
+\node[conf]  (EXP) at (0,4.05) {\textbf{Primary-care expansion}\\\textbf{(2000--02)}\\[1pt]\dagrole{Co-intervention}};
+\node[treat] (GES) at (0,2.5)  {\textbf{GES emergency guarantee (2007)}\\[1pt]\dagrole{Treatment}};
+\node[conf]  (AGE) at (0,0.95) {\textbf{Age group ($<$20 / $\geq$20)}\\[1pt]\dagrole{Effect modifier}};
+\node[conf]  (MIN) at (0,-0.6) {\textbf{Age-anchored GES guarantees}\\[1pt]\dagrole{Co-intervention}};
+\node[conf]  (PAN) at (0,-2.15){\textbf{COVID-19 pandemic}\\[1pt]\dagrole{Co-intervention (shock)}};
+\node[conf]  (REG) at (0,-3.7) {\textbf{Registry changes}\\[1pt]\dagrole{Information bias}};
+
+% ---- outcomes ----
+\node[outc] (Y1) at (7.3,2.0) {\textbf{$Y_1$ $\cdot$ Urgency consultations}\\[1pt]\dagrole{Outcome}};
+\node[outc] (Y2) at (7.3,0.4) {\textbf{$Y_2$ $\cdot$ Urgency treatments}\\[1pt]\dagrole{Outcome}};
+
+% ---- identification checks ----
+\node[chk] (NC)  at (7.3,-2.3) {\textbf{Fluoride + sealants}\\[1pt]\dagrole{Negative-control outcome}};
+\node[chk] (PLC) at (7.3,-3.85){\textbf{False 2004 cut}\\[1pt]\dagrole{Temporal placebo}};
+
+% cluster labels
+\begin{scope}[on background layer]
+  \node[draw=tsblue!55,dashed,rounded corners=3pt,line width=0.5pt,
+        fit=(Y1)(Y2),inner sep=4.5pt] (outbox) {};
+  \node[draw=tsverm!55,dashed,rounded corners=3pt,line width=0.5pt,
+        fit=(NC)(PLC),inner sep=4.5pt] (chkbox) {};
+\end{scope}
+\node[font=\footnotesize\itshape,color=tsblue,anchor=south] at (outbox.north) {Urgency care use};
+\node[font=\footnotesize\itshape,color=tsverm,anchor=north] at (chkbox.south) {Identification checks};
+
+% ---- edges ----
+\draw[eff] (GES) to (Y1);
+\draw[eff] (GES) to (Y2);
+\draw[mod] (AGE) to (Y1);
+\draw[mod] (AGE) to (Y2);
+\foreach \s in {SEC,EXP,MIN,PAN}{
+  \draw[conf2] (\s) to (Y1);
+  \draw[conf2] (\s) to (Y2);
+}
+\draw[info] (REG) to (Y1);
+\draw[info] (REG) to (Y2);
+\draw[conf2] (SEC) to[out=-20,in=170] (NC);
+\draw[info]  (REG) to (NC);
+
+% ---- legend ----
+\begin{scope}[shift={(3.15,5.75)}]
+  \draw[eff]   (0,0) -- (0.7,0);     \node[anchor=west,font=\footnotesize] at (0.8,0) {hypothesised guarantee effect};
+  \draw[conf2] (0,-0.5) -- (0.7,-0.5); \node[anchor=west,font=\footnotesize] at (0.8,-0.5) {confounding / co-intervention};
+  \draw[info]  (0,-1.0) -- (0.7,-1.0); \node[anchor=west,font=\footnotesize] at (0.8,-1.0) {information bias (registry)};
+  \draw[mod]   (0,-1.5) -- (0.7,-1.5); \node[anchor=west,font=\footnotesize] at (0.8,-1.5) {effect modification};
+\end{scope}
+
+\end{tikzpicture}
+}
