@@ -17,6 +17,7 @@ Mapping to the manuscript:
 | `robustez_mde_B2.csv` | Table 5, Panel A — statistical power / minimum detectable effect (produced by `robustness_checks.py`) |
 | `robustez_diferencia_edad_B2.csv` | Table 5, Panel B — age difference in the guarantee effect (under-20 minus adult) |
 | `robustez_placebos_B2.csv` | Table 5, Panel C — temporal placebos (false cuts at 2004, 2011, 2012) |
+| `robustez_autocorrelacion_B2.csv` | Supplementary — GES sensitivity to the autocorrelation specification (produced by `autocorrelation_sensitivity.py`) |
 | `tabits_B_canonico.csv`, `conjunto_PW_vs_tabits.csv`, `comparacion_vs_tabits.csv` | Intermediate / verification outputs |
 
 Note: CI bounds are Monte Carlo and may differ by ±1 at the last digit from the
